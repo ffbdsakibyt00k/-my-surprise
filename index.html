@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Surprise ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(circle,#351022,#080808 75%);
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+}
+.container{width:100%;max-width:450px}
+.heart{
+ font-size:65px;
+ animation:beat 1s infinite;
+}
+@keyframes beat{
+ 50%{transform:scale(1.2)}
+}
+h1{color:#ff4d91}
+p{color:#ddd}
+.bar{
+ width:100%;
+ height:12px;
+ background:#333;
+ border-radius:20px;
+ overflow:hidden;
+ margin:25px 0 10px;
+}
+.fill{
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#ff1493,#ff75ad);
+ transition:width .1s;
+}
+button{
+ background:linear-gradient(45deg,#ff1493,#ff69a5);
+ color:white;
+ border:0;
+ padding:15px 40px;
+ border-radius:30px;
+ font-size:18px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 0 20px #ff149366;
+ margin-top:20px;
+}
+button:active{transform:scale(.95)}
+video{
+ width:100%;
+ border-radius:15px;
+ margin-top:25px;
+}
+#start,#player{display:none}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="heart">❤️</div>
+<h1>Special Surprise</h1>
+<p id="status">Preparing Your Surprise...</p>
+
+<div class="bar">
+<div class="fill" id="fill"></div>
+</div>
+
+<p id="percent">0%</p>
+
+<button id="start">START SURPRISE ❤️</button>
+
+<div id="player">
+<h2>Your Special Video 🎬</h2>
+<video id="video" controls playsinline>
+<source src="video.mp4" type="video/mp4">
+</video>
+</div>
+
+</div>
+
+<script>
+let progress=0;
+
+let loading=setInterval(()=>{
+ progress++;
+ document.getElementById("fill").style.width=progress+"%";
+ document.getElementById("percent").innerText=progress+"%";
+
+ if(progress>=100){
+  clearInterval(loading);
+  document.getElementById("status").innerText="Your Surprise Is Ready! 🎁";
+  document.getElementById("percent").innerText="100% ❤️";
+  document.getElementById("start").style.display="inline-block";
+ }
+},60);
+
+document.getElementById("start").onclick=()=>{
+ document.getElementById("player").style.display="block";
+ document.getElementById("start").style.display="none";
+ document.getElementById("status").innerText="Enjoy Your Surprise ❤️";
+ document.getElementById("video").play();
+};
+</script>
+</body>
+</html>
